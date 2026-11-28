@@ -4,7 +4,9 @@ import { fileURLToPath } from "node:url";
 const SUPPORTED_COUNTRIES = {
     base: "base",
     default: "base",
-    us: "base",
+    us: "us",
+    usa: "us",
+    "united states": "us",
     ca: "ca",
     canada: "ca"
 };
@@ -20,7 +22,7 @@ export function loadCountryPack(country = "base") {
     const normalized = country.trim().toLowerCase();
     const matched = SUPPORTED_COUNTRIES[normalized];
     if (!matched) {
-        throw new Error(`unknown country code: '${country}'. Supported: base, ca`);
+        throw new Error(`unknown country code: '${country}'. Supported: base, ca, us`);
     }
     const root = getProjectRoot();
     const packPath = resolve(root, "packs", matched, "rules.json");

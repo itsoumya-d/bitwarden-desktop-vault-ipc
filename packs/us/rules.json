@@ -1,0 +1,36 @@
+[
+  {
+    "id": "US-NIST-SP80063B-KDF",
+    "what_it_decides": "Minimum PBKDF2 iteration floor for federal and enterprise digital identity credentials under NIST SP 800-63B",
+    "values": {
+      "min_kdf_iterations": 600000,
+      "algorithm": "pbkdf2-sha256",
+      "enforce_aes_gcm": true
+    },
+    "source_url": "https://csrc.nist.gov/publications/detail/sp/800-63b/final",
+    "checked_on": "2026-11-28"
+  },
+  {
+    "id": "US-CISA-CPG-CHANNEL-ISOLATION",
+    "what_it_decides": "Desktop IPC privilege separation, top-frame validation, and sensitive channel restriction under CISA Cross-Sector Cybersecurity Performance Goals",
+    "values": {
+      "require_frame_zero": true,
+      "disallowed_channels": [
+        "vault:export",
+        "admin:raw_exec"
+      ]
+    },
+    "source_url": "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals",
+    "checked_on": "2026-11-28"
+  },
+  {
+    "id": "US-FTC-SAFEGUARDS-SECRET-REDACTION",
+    "what_it_decides": "Mandatory secret key redaction and access log sanitization under FTC Standards for Safeguarding Customer Information (16 CFR Part 314)",
+    "values": {
+      "mandatory_audit_logging": true,
+      "redact_sensitive_keys": true
+    },
+    "source_url": "https://www.ftc.gov/business-guidance/privacy-security/safeguards-rule",
+    "checked_on": "2026-11-28"
+  }
+]

@@ -31,8 +31,9 @@ Desktop vault deployments evaluate local statutory and regulator compliance poli
 
 | Country Code | Jurisdiction | Standard / Regulator | Key Controls Enforced |
 | :--- | :--- | :--- | :--- |
-| `base` (default) | International / US | NIST SP 800-63B / Bitwarden Baseline | 100k PBKDF2 floor, AES-256-GCM, Frame 0 isolation |
+| `base` (default) | International | NIST SP 800-63B / Bitwarden Baseline | 100k PBKDF2 floor, AES-256-GCM, Frame 0 isolation |
 | `ca` | Canada | CCCS ITSP.40.111, CCCS ITSG-33, PIPEDA Principle 7 | 600k PBKDF2 floor, Protected B channel isolation, mandatory secret redaction |
+| `us` | United States | NIST SP 800-63B, CISA CPG, FTC Safeguards (16 CFR 314) | 600k PBKDF2 floor, IPC channel isolation, mandatory secret redaction |
 
 Rules as of 2026-11-28.
 
