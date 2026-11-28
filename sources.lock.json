@@ -1,0 +1,36 @@
+{
+  "ca": [
+    {
+      "source_url": "https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-and-protected-b-information-itsp40111",
+      "authority": "Canadian Centre for Cyber Security (CCCS)",
+      "retrieved_at": "2026-11-28"
+    },
+    {
+      "source_url": "https://www.cyber.gc.ca/en/guidance/it-security-risk-management-lifecycle-approach-itsg-33",
+      "authority": "Canadian Centre for Cyber Security (CCCS)",
+      "retrieved_at": "2026-11-28"
+    },
+    {
+      "source_url": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_principle_7/",
+      "authority": "Office of the Privacy Commissioner of Canada (OPC)",
+      "retrieved_at": "2026-11-28"
+    }
+  ],
+  "us": [
+    {
+      "source_url": "https://csrc.nist.gov/publications/detail/sp/800-63b/final",
+      "authority": "National Institute of Standards and Technology (NIST)",
+      "retrieved_at": "2026-11-28"
+    },
+    {
+      "source_url": "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals",
+      "authority": "Cybersecurity and Infrastructure Security Agency (CISA)",
+      "retrieved_at": "2026-11-28"
+    },
+    {
+      "source_url": "https://www.ftc.gov/business-guidance/privacy-security/safeguards-rule",
+      "authority": "Federal Trade Commission (FTC)",
+      "retrieved_at": "2026-11-28"
+    }
+  ]
+}

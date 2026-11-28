@@ -77,3 +77,65 @@ test("validates Canada PIPEDA Principle 7 safeguards on secret redaction (source
     result.violations.some((v) => v.includes("CA-PIPEDA-PRINCIPLE7-SAFEGUARDS") && v.includes("redaction"))
   );
 });
+
+test("loads US regulatory compliance rules from packs/us/rules.json", () => {
+  const rules = loadCountryPack("us");
+  assert.equal(rules.length, 3);
+  const ids = rules.map((r) => r.id);
+  assert.ok(ids.includes("US-NIST-SP80063B-KDF"));
+  assert.ok(ids.includes("US-CISA-CPG-CHANNEL-ISOLATION"));
+  assert.ok(ids.includes("US-FTC-SAFEGUARDS-SECRET-REDACTION"));
+});
+
+test("validates US NIST SP 800-63B KDF iteration requirement (source: https://csrc.nist.gov/publications/detail/sp/800-63b/final)", () => {
+  const underFloorConfig = {
+    iterations: 100_000,
+    algorithm: "pbkdf2-sha256",
+    allowedChannels: ["vault:unlock", "vault:list"],
+    requireFrameZero: true,
+    redactSensitiveLogs: true
+  };
+  const result = evaluateVaultPolicy(underFloorConfig, "us");
+  assert.equal(result.compliant, false);
+  assert.ok(
+    result.violations.some((v) => v.includes("US-NIST-SP80063B-KDF") && v.includes("600000"))
+  );
+
+  const compliantConfig = {
+    ...underFloorConfig,
+    iterations: 600_000
+  };
+  const passResult = evaluateVaultPolicy(compliantConfig, "us");
+  assert.equal(passResult.compliant, true);
+  assert.equal(passResult.violations.length, 0);
+});
+
+test("validates US CISA CPG channel isolation rule (source: https://www.cisa.gov/cross-sector-cybersecurity-performance-goals)", () => {
+  const disallowedChannelConfig = {
+    iterations: 600_000,
+    algorithm: "pbkdf2-sha256",
+    allowedChannels: ["vault:unlock", "vault:list", "vault:export"],
+    requireFrameZero: true,
+    redactSensitiveLogs: true
+  };
+  const result = evaluateVaultPolicy(disallowedChannelConfig, "us");
+  assert.equal(result.compliant, false);
+  assert.ok(
+    result.violations.some((v) => v.includes("US-CISA-CPG-CHANNEL-ISOLATION") && v.includes("vault:export"))
+  );
+});
+
+test("validates US FTC Safeguards Rule secret redaction (source: https://www.ftc.gov/business-guidance/privacy-security/safeguards-rule)", () => {
+  const unredactedLogConfig = {
+    iterations: 600_000,
+    algorithm: "pbkdf2-sha256",
+    allowedChannels: ["vault:unlock", "vault:list"],
+    requireFrameZero: true,
+    redactSensitiveLogs: false
+  };
+  const result = evaluateVaultPolicy(unredactedLogConfig, "us");
+  assert.equal(result.compliant, false);
+  assert.ok(
+    result.violations.some((v) => v.includes("US-FTC-SAFEGUARDS-SECRET-REDACTION") && v.includes("redaction"))
+  );
+});

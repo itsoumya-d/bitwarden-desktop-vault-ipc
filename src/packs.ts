@@ -10,7 +10,7 @@ export interface VaultRule {
   checked_on: string;
 }
 
-export type CountryCode = "base" | "ca";
+export type CountryCode = "base" | "ca" | "us";
 
 export interface VaultPolicyConfig {
   iterations: number;
@@ -30,7 +30,9 @@ export interface PolicyEvaluationResult {
 const SUPPORTED_COUNTRIES: Record<string, CountryCode> = {
   base: "base",
   default: "base",
-  us: "base",
+  us: "us",
+  usa: "us",
+  "united states": "us",
   ca: "ca",
   canada: "ca"
 };
@@ -48,7 +50,7 @@ export function loadCountryPack(country = "base"): VaultRule[] {
   const normalized = country.trim().toLowerCase();
   const matched = SUPPORTED_COUNTRIES[normalized];
   if (!matched) {
-    throw new Error(`unknown country code: '${country}'. Supported: base, ca`);
+    throw new Error(`unknown country code: '${country}'. Supported: base, ca, us`);
   }
 
   const root = getProjectRoot();
