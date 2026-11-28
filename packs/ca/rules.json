@@ -1,0 +1,38 @@
+[
+  {
+    "id": "CA-CCCS-ITSP40111-KDF",
+    "what_it_decides": "Minimum PBKDF2 iteration floor for Canadian protected vault access",
+    "values": {
+      "min_kdf_iterations": 600000,
+      "algorithm": "pbkdf2-sha256",
+      "enforce_aes_gcm": true
+    },
+    "source_url": "https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-and-protected-b-information-itsp40111",
+    "checked_on": "2026-11-28"
+  },
+  {
+    "id": "CA-CCCS-ITSG33-CHANNEL-ISOLATION",
+    "what_it_decides": "Restricted channel isolation and anti-replay nonce enforcement for Protected B desktop IPC",
+    "values": {
+      "require_frame_zero": true,
+      "require_nonce_tracking": true,
+      "disallowed_channels": [
+        "vault:export",
+        "admin:raw_exec"
+      ]
+    },
+    "source_url": "https://www.cyber.gc.ca/en/guidance/it-security-risk-management-lifecycle-approach-itsg-33",
+    "checked_on": "2026-11-28"
+  },
+  {
+    "id": "CA-PIPEDA-PRINCIPLE7-SAFEGUARDS",
+    "what_it_decides": "Personal credentials and vault secrets redaction and mandatory audit logging under PIPEDA Principle 7",
+    "values": {
+      "mandatory_audit_logging": true,
+      "redact_sensitive_keys": true,
+      "sensitive_pattern": "password|secret|token|private|masterKey|key"
+    },
+    "source_url": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_principle_7/",
+    "checked_on": "2026-11-28"
+  }
+]

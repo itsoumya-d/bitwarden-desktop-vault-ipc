@@ -1,0 +1,69 @@
+import { readFileSync, existsSync } from "node:fs";
+import { resolve, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+const SUPPORTED_COUNTRIES = {
+    base: "base",
+    default: "base",
+    us: "base",
+    ca: "ca",
+    canada: "ca"
+};
+function getProjectRoot() {
+    const currentDir = dirname(fileURLToPath(import.meta.url));
+    const candidateRoot = resolve(currentDir, "..");
+    if (existsSync(resolve(candidateRoot, "packs"))) {
+        return candidateRoot;
+    }
+    return process.cwd();
+}
+export function loadCountryPack(country = "base") {
+    const normalized = country.trim().toLowerCase();
+    const matched = SUPPORTED_COUNTRIES[normalized];
+    if (!matched) {
+        throw new Error(`unknown country code: '${country}'. Supported: base, ca`);
+    }
+    const root = getProjectRoot();
+    const packPath = resolve(root, "packs", matched, "rules.json");
+    if (!existsSync(packPath)) {
+        throw new Error(`country pack rules file missing at: ${packPath}`);
+    }
+    const content = readFileSync(packPath, "utf-8");
+    return JSON.parse(content);
+}
+export function evaluateVaultPolicy(config, country = "base") {
+    const rules = loadCountryPack(country);
+    const violations = [];
+    for (const rule of rules) {
+        if (rule.values.min_kdf_iterations !== undefined) {
+            const min = Number(rule.values.min_kdf_iterations);
+            if (config.iterations < min) {
+                violations.push(`[${rule.id}] KDF iterations (${config.iterations}) below required floor of ${min}`);
+            }
+        }
+        if (rule.values.algorithm !== undefined) {
+            const expectedAlgo = String(rule.values.algorithm);
+            if (config.algorithm.toLowerCase() !== expectedAlgo.toLowerCase()) {
+                violations.push(`[${rule.id}] KDF algorithm '${config.algorithm}' does not match mandated '${expectedAlgo}'`);
+            }
+        }
+        if (rule.values.require_frame_zero && !config.requireFrameZero) {
+            violations.push(`[${rule.id}] IPC security policy requires top-frame renderer isolation (frameId === 0)`);
+        }
+        if (rule.values.mandatory_audit_logging && !config.redactSensitiveLogs) {
+            violations.push(`[${rule.id}] Safeguards policy mandates sensitive secret redaction before log emission`);
+        }
+        if (Array.isArray(rule.values.disallowed_channels)) {
+            for (const channel of rule.values.disallowed_channels) {
+                if (config.allowedChannels.includes(channel)) {
+                    violations.push(`[${rule.id}] Channel '${channel}' is restricted and cannot be exposed on desktop IPC`);
+                }
+            }
+        }
+    }
+    return {
+        compliant: violations.length === 0,
+        country: country.trim().toLowerCase(),
+        violations,
+        rulesEvaluated: rules.length
+    };
+}
