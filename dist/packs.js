@@ -13,7 +13,7 @@ const SUPPORTED_COUNTRIES = {
 function getProjectRoot() {
     const currentDir = dirname(fileURLToPath(import.meta.url));
     const candidateRoot = resolve(currentDir, "..");
-    if (existsSync(resolve(candidateRoot, "packs"))) {
+    if (existsSync(resolve(candidateRoot, "packs")) || existsSync(resolve(candidateRoot, "watch"))) {
         return candidateRoot;
     }
     return process.cwd();
@@ -67,5 +67,71 @@ export function evaluateVaultPolicy(config, country = "base") {
         country: country.trim().toLowerCase(),
         violations,
         rulesEvaluated: rules.length
+    };
+}
+export function checkSourceFreshness(country = "base") {
+    const normalized = country.trim().toLowerCase();
+    const matched = SUPPORTED_COUNTRIES[normalized] ?? "base";
+    const root = getProjectRoot();
+    const latestPath = resolve(root, "watch", "latest.json");
+    if (!existsSync(latestPath)) {
+        return {
+            stale: false,
+            country: matched,
+            warnings: []
+        };
+    }
+    let latestData = {};
+    try {
+        const raw = readFileSync(latestPath, "utf-8");
+        latestData = JSON.parse(raw);
+    }
+    catch {
+        return {
+            stale: false,
+            country: matched,
+            warnings: []
+        };
+    }
+    const countryInfo = latestData[matched];
+    if (!countryInfo || !countryInfo.sources) {
+        return {
+            stale: false,
+            country: matched,
+            warnings: [],
+            lastChecked: countryInfo?.last_checked
+        };
+    }
+    let rules = [];
+    try {
+        rules = loadCountryPack(matched);
+    }
+    catch {
+        rules = [];
+    }
+    const warnings = [];
+    for (const rule of rules) {
+        const sourceUrl = rule.source_url;
+        if (!sourceUrl)
+            continue;
+        const sourceEntry = countryInfo.sources[sourceUrl];
+        if (sourceEntry && sourceEntry.last_updated) {
+            if (sourceEntry.last_updated > rule.checked_on) {
+                warnings.push({
+                    country: matched,
+                    sourceUrl,
+                    ruleId: rule.id,
+                    ruleCheckedOn: rule.checked_on,
+                    sourceLastUpdated: sourceEntry.last_updated,
+                    message: `Rule [${rule.id}] was verified on ${rule.checked_on}, but upstream source updated on ${sourceEntry.last_updated}. Review recommended.`
+                });
+            }
+        }
+    }
+    return {
+        stale: warnings.length > 0,
+        country: matched,
+        warnings,
+        lastChecked: countryInfo.last_checked
     };
 }

@@ -27,6 +27,22 @@ export interface PolicyEvaluationResult {
   rulesEvaluated: number;
 }
 
+export interface FreshnessWarning {
+  country: string;
+  sourceUrl: string;
+  ruleId?: string;
+  ruleCheckedOn: string;
+  sourceLastUpdated: string;
+  message: string;
+}
+
+export interface FreshnessReport {
+  stale: boolean;
+  country: string;
+  warnings: FreshnessWarning[];
+  lastChecked?: string;
+}
+
 const SUPPORTED_COUNTRIES: Record<string, CountryCode> = {
   base: "base",
   default: "base",
@@ -40,7 +56,7 @@ const SUPPORTED_COUNTRIES: Record<string, CountryCode> = {
 function getProjectRoot(): string {
   const currentDir = dirname(fileURLToPath(import.meta.url));
   const candidateRoot = resolve(currentDir, "..");
-  if (existsSync(resolve(candidateRoot, "packs"))) {
+  if (existsSync(resolve(candidateRoot, "packs")) || existsSync(resolve(candidateRoot, "watch"))) {
     return candidateRoot;
   }
   return process.cwd();
@@ -114,5 +130,80 @@ export function evaluateVaultPolicy(config: VaultPolicyConfig, country = "base")
     country: country.trim().toLowerCase(),
     violations,
     rulesEvaluated: rules.length
+  };
+}
+
+export function checkSourceFreshness(country = "base"): FreshnessReport {
+  const normalized = country.trim().toLowerCase();
+  const matched = SUPPORTED_COUNTRIES[normalized] ?? "base";
+  const root = getProjectRoot();
+  const latestPath = resolve(root, "watch", "latest.json");
+
+  if (!existsSync(latestPath)) {
+    return {
+      stale: false,
+      country: matched,
+      warnings: []
+    };
+  }
+
+  let latestData: Record<
+    string,
+    { last_checked?: string; sources?: Record<string, { last_updated?: string; hash?: string }> }
+  > = {};
+
+  try {
+    const raw = readFileSync(latestPath, "utf-8");
+    latestData = JSON.parse(raw);
+  } catch {
+    return {
+      stale: false,
+      country: matched,
+      warnings: []
+    };
+  }
+
+  const countryInfo = latestData[matched];
+  if (!countryInfo || !countryInfo.sources) {
+    return {
+      stale: false,
+      country: matched,
+      warnings: [],
+      lastChecked: countryInfo?.last_checked
+    };
+  }
+
+  let rules: VaultRule[] = [];
+  try {
+    rules = loadCountryPack(matched);
+  } catch {
+    rules = [];
+  }
+
+  const warnings: FreshnessWarning[] = [];
+
+  for (const rule of rules) {
+    const sourceUrl = rule.source_url;
+    if (!sourceUrl) continue;
+    const sourceEntry = countryInfo.sources[sourceUrl];
+    if (sourceEntry && sourceEntry.last_updated) {
+      if (sourceEntry.last_updated > rule.checked_on) {
+        warnings.push({
+          country: matched,
+          sourceUrl,
+          ruleId: rule.id,
+          ruleCheckedOn: rule.checked_on,
+          sourceLastUpdated: sourceEntry.last_updated,
+          message: `Rule [${rule.id}] was verified on ${rule.checked_on}, but upstream source updated on ${sourceEntry.last_updated}. Review recommended.`
+        });
+      }
+    }
+  }
+
+  return {
+    stale: warnings.length > 0,
+    country: matched,
+    warnings,
+    lastChecked: countryInfo.last_checked
   };
 }
