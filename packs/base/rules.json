@@ -1,0 +1,40 @@
+[
+  {
+    "id": "BASE-NIST-SP80063B-KDF",
+    "what_it_decides": "Baseline PBKDF2 iteration floor for desktop vault key stretching",
+    "values": {
+      "min_kdf_iterations": 100000,
+      "recommended_iterations": 600000,
+      "algorithm": "pbkdf2-sha256"
+    },
+    "source_url": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+    "checked_on": "2026-11-28"
+  },
+  {
+    "id": "BASE-VAULT-CIPHER-AES256GCM",
+    "what_it_decides": "Authenticated symmetric cipher requirement for vault item encryption",
+    "values": {
+      "cipher": "aes-256-gcm",
+      "key_length_bytes": 32,
+      "iv_length_bytes": 12
+    },
+    "source_url": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+    "checked_on": "2026-11-28"
+  },
+  {
+    "id": "BASE-IPC-CHANNEL-ALLOWLIST",
+    "what_it_decides": "Restricted channel allowlist for IPC bridge security boundary",
+    "values": {
+      "allowed_channels": [
+        "vault:unlock",
+        "vault:list",
+        "vault:lock",
+        "autotype:run",
+        "ssh:sign"
+      ],
+      "require_frame_zero": true
+    },
+    "source_url": "https://bitwarden.com/help/vault-management/",
+    "checked_on": "2026-11-28"
+  }
+]

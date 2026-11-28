@@ -24,3 +24,21 @@ npm test
 - IPC allowlist, trusted-origin and top-frame checks, one-time request IDs.
 - Secret-key redaction before any log sink.
 - Autotype parser validates every field before emitting keystrokes.
+
+## Country Packs & Regulatory Profiles
+
+Desktop vault deployments evaluate local statutory and regulator compliance policies via declarative country packs.
+
+| Country Code | Jurisdiction | Standard / Regulator | Key Controls Enforced |
+| :--- | :--- | :--- | :--- |
+| `base` (default) | International / US | NIST SP 800-63B / Bitwarden Baseline | 100k PBKDF2 floor, AES-256-GCM, Frame 0 isolation |
+| `ca` | Canada | CCCS ITSP.40.111, CCCS ITSG-33, PIPEDA Principle 7 | 600k PBKDF2 floor, Protected B channel isolation, mandatory secret redaction |
+
+Rules as of 2026-11-28.
+
+### Not covered yet
+
+- Provincial public sector health information custody (Ontario PHIPA / Alberta HIA).
+- Hardware token FIDO2/WebAuthn attestation boundaries across isolated hypervisor environments.
+
+Not legal or tax advice - check the official source.

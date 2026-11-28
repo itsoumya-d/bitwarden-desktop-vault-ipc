@@ -1,0 +1,17 @@
+{
+  "https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-and-protected-b-information-itsp40111": {
+    "title": "Cryptographic Algorithms for UNCLASSIFIED, PROTECTED A, and PROTECTED B Information (ITSP.40.111)",
+    "publisher": "Canadian Centre for Cyber Security (CCCS)",
+    "retrieved_at": "2026-11-28"
+  },
+  "https://www.cyber.gc.ca/en/guidance/it-security-risk-management-lifecycle-approach-itsg-33": {
+    "title": "IT Security Risk Management: A Lifecycle Approach (ITSG-33)",
+    "publisher": "Canadian Centre for Cyber Security (CCCS)",
+    "retrieved_at": "2026-11-28"
+  },
+  "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_principle_7/": {
+    "title": "PIPEDA Fair Information Principle 7 - Safeguards",
+    "publisher": "Office of the Privacy Commissioner of Canada (OPC)",
+    "retrieved_at": "2026-11-28"
+  }
+}
