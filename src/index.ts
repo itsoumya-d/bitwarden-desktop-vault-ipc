@@ -4,8 +4,11 @@ export { parseAutotype, autotypePreview } from "./autotype.js";
 export {
   loadCountryPack,
   evaluateVaultPolicy,
+  checkSourceFreshness,
   type VaultRule,
   type CountryCode,
   type VaultPolicyConfig,
-  type PolicyEvaluationResult
+  type PolicyEvaluationResult,
+  type FreshnessWarning,
+  type FreshnessReport
 } from "./packs.js";

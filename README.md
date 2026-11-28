@@ -37,6 +37,15 @@ Desktop vault deployments evaluate local statutory and regulator compliance poli
 
 Rules as of 2026-11-28.
 
+### How it stays current
+
+A daily automated watch workflow (`.github/workflows/watch.yml`) runs every morning at 06:00 UTC:
+- It checks all official regulatory sources defined in `sources.lock.json` (CCCS ITSP.40.111, CCCS ITSG-33, PIPEDA Principle 7, NIST SP 800-63B, CISA CPG, FTC Safeguards).
+- It extracts normalized text, computes cryptographic SHA-256 hashes, and detects upstream changes against `watch/latest.json`.
+- When changes occur, it writes an audit record to `watch/<country>/<YYYY-MM-DD>.json` and opens a GitHub issue for human engineering review.
+- The workflow never modifies security rules automatically; human engineers verify regulatory implications before updating policy thresholds.
+- At runtime, `checkSourceFreshness(country)` warns if vault policy rules are older than the latest upstream source revision.
+
 ### Not covered yet
 
 - Provincial public sector health information custody (Ontario PHIPA / Alberta HIA).
