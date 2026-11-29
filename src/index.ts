@@ -12,3 +12,11 @@ export {
   type FreshnessWarning,
   type FreshnessReport
 } from "./packs.js";
+export {
+  DepositoryAccessBroker,
+  type DepositionStatus,
+  type DepositionRecord,
+  type ManifestVerificationResult,
+  type DataAccessResponse,
+  type ArchiveAccessLog,
+} from "./depository-access.js";

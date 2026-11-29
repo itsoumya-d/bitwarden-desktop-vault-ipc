@@ -47,6 +47,45 @@ A daily automated watch workflow (`.github/workflows/watch.yml`) runs every morn
 - The workflow never modifies security rules automatically; human engineers verify regulatory implications before updating policy thresholds.
 - At runtime, `checkSourceFreshness(country)` warns if vault policy rules are older than the latest upstream source revision.
 
+## Depository Data-Access & Archive Manifest Verifier
+
+The `depository-access` module provides `DepositoryAccessBroker` for secure ingestion, querying, and cryptographic validation of scientific archive records and deposition manifests (e.g. 3DEM volume maps, coordinate models, and accession metadata).
+
+### Features
+- **Accession Validation**: Validates accession number formats (`EMD-XXXX`, `PDB-XXXX`, `DEP-XXXXX`) against strict regex boundaries to prevent path traversal and arbitrary injection.
+- **Cryptographic Manifest Verification**: Calculates SHA-256 digests over raw payload buffers to ensure downloaded archive items match registered deposition manifests.
+- **Resolution Range Querying**: Filters scientific entries by resolution in Ångströms (`minResolution` / `maxResolution`) and deposition status (`HOLD`, `REL`, `OBS`).
+- **Audit Logging**: Emits append-only chronological access logs for all `GET`, `REGISTER`, `VERIFY`, and `QUERY` operations.
+
+### Example
+
+```typescript
+import { DepositoryAccessBroker } from "bitwarden-desktop-vault-ipc";
+
+const broker = new DepositoryAccessBroker();
+
+// 1. Register archive deposition record
+broker.registerEntry({
+  accessionId: "EMD-1234",
+  title: "Cryo-EM reconstruction of macromolecular complex",
+  depositionDate: "2026-11-29",
+  resolutionAngstroms: 2.8,
+  checksumSha256: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  fileSizeBytes: 1048576,
+  status: "REL",
+});
+
+// 2. Query entries by resolution range
+const highResEntries = broker.queryEntries({ maxResolution: 3.0 });
+console.log(`Found ${highResEntries.length} high-resolution entries.`);
+
+// 3. Verify manifest integrity against downloaded file
+const verifyResult = broker.verifyManifest("EMD-1234", rawBuffer);
+if (verifyResult.valid) {
+  console.log("Checksum verified against official deposition manifest.");
+}
+```
+
 ### Not covered yet
 
 - Provincial public sector health information custody (Ontario PHIPA / Alberta HIA).
