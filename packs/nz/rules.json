@@ -1,0 +1,38 @@
+[
+  {
+    "id": "NZ-NCSC-NZISM-KDF",
+    "what_it_decides": "Minimum PBKDF2 iteration floor for New Zealand Government and enterprise vault cryptography under NZISM Chapter 17",
+    "values": {
+      "min_kdf_iterations": 600000,
+      "algorithm": "pbkdf2-sha256",
+      "enforce_aes_gcm": true
+    },
+    "source_url": "https://www.ncsc.govt.nz/information-security-manual-nzism/",
+    "checked_on": "2026-11-29"
+  },
+  {
+    "id": "NZ-NCSC-NZISM-CHANNEL-ISOLATION",
+    "what_it_decides": "IPC top-frame renderer isolation and restricted privileged channel policy under NZISM Section 16",
+    "values": {
+      "require_frame_zero": true,
+      "require_nonce_tracking": true,
+      "disallowed_channels": [
+        "vault:export",
+        "admin:raw_exec"
+      ]
+    },
+    "source_url": "https://www.ncsc.govt.nz/information-security-manual-nzism/",
+    "checked_on": "2026-11-29"
+  },
+  {
+    "id": "NZ-PRIVACYACT-IPP5-SAFEGUARDS",
+    "what_it_decides": "Personal credentials and vault secrets redaction and mandatory audit logging under Privacy Act 2020 Information Privacy Principle 5",
+    "values": {
+      "mandatory_audit_logging": true,
+      "redact_sensitive_keys": true,
+      "sensitive_pattern": "password|secret|token|private|masterKey|key"
+    },
+    "source_url": "https://www.privacy.org.nz/privacy-act-2020/privacy-principles/5/",
+    "checked_on": "2026-11-29"
+  }
+]
