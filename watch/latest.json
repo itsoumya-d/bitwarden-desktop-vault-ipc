@@ -1,16 +1,16 @@
 {
   "ca": {
-    "last_checked": "2026-11-28",
+    "last_checked": "2026-11-29",
     "sources": {
       "https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-and-protected-b-information-itsp40111": {
         "authority": "Canadian Centre for Cyber Security (CCCS)",
-        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "last_updated": "2026-11-28"
+        "hash": "bcb89446972fd60223771fea29b3b96d1e5c64ab567a76cebbfb6909cbb9ab03",
+        "last_updated": "2026-11-29"
       },
       "https://www.cyber.gc.ca/en/guidance/it-security-risk-management-lifecycle-approach-itsg-33": {
         "authority": "Canadian Centre for Cyber Security (CCCS)",
-        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "last_updated": "2026-11-28"
+        "hash": "86af262144ee3771279083123b76316e98638d70f4d4b866fdae0ee899a1c0d4",
+        "last_updated": "2026-11-29"
       },
       "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/principles/p_principle_7/": {
         "authority": "Office of the Privacy Commissioner of Canada (OPC)",
@@ -20,17 +20,17 @@
     }
   },
   "us": {
-    "last_checked": "2026-11-28",
+    "last_checked": "2026-11-29",
     "sources": {
       "https://csrc.nist.gov/publications/detail/sp/800-63b/final": {
         "authority": "National Institute of Standards and Technology (NIST)",
-        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "last_updated": "2026-11-28"
+        "hash": "7bc2c7c524666ec880bdc24c977049080e47cabc053d5314b9fc01a81b0edcf2",
+        "last_updated": "2026-11-29"
       },
       "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals": {
         "authority": "Cybersecurity and Infrastructure Security Agency (CISA)",
-        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "last_updated": "2026-11-28"
+        "hash": "f288ac020e28145219769e03179a75d82c942d4931c9c735af393c4b270d09e7",
+        "last_updated": "2026-11-29"
       },
       "https://www.ftc.gov/business-guidance/privacy-security/safeguards-rule": {
         "authority": "Federal Trade Commission (FTC)",
@@ -49,7 +49,7 @@
       },
       "https://www.privacy.org.nz/privacy-act-2020/privacy-principles/5/": {
         "authority": "Office of the Privacy Commissioner (OPC NZ)",
-        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hash": "18c35dbc3add45d97acd2f3cce8ea56d89b85464a2b37df19033de00eb35b4dc",
         "last_updated": "2026-11-29"
       }
     }

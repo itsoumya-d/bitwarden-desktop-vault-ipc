@@ -1,0 +1,18 @@
+[
+  {
+    "source_url": "https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-and-protected-b-information-itsp40111",
+    "authority": "Canadian Centre for Cyber Security (CCCS)",
+    "old_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "new_hash": "bcb89446972fd60223771fea29b3b96d1e5c64ab567a76cebbfb6909cbb9ab03",
+    "detected_at": "2026-11-29",
+    "diff_summary": "Content hash changed from e3b0c442 to bcb89446"
+  },
+  {
+    "source_url": "https://www.cyber.gc.ca/en/guidance/it-security-risk-management-lifecycle-approach-itsg-33",
+    "authority": "Canadian Centre for Cyber Security (CCCS)",
+    "old_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "new_hash": "86af262144ee3771279083123b76316e98638d70f4d4b866fdae0ee899a1c0d4",
+    "detected_at": "2026-11-29",
+    "diff_summary": "Content hash changed from e3b0c442 to 86af2621"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "source_url": "https://csrc.nist.gov/publications/detail/sp/800-63b/final",
+    "authority": "National Institute of Standards and Technology (NIST)",
+    "old_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "new_hash": "7bc2c7c524666ec880bdc24c977049080e47cabc053d5314b9fc01a81b0edcf2",
+    "detected_at": "2026-11-29",
+    "diff_summary": "Content hash changed from e3b0c442 to 7bc2c7c5"
+  },
+  {
+    "source_url": "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals",
+    "authority": "Cybersecurity and Infrastructure Security Agency (CISA)",
+    "old_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "new_hash": "f288ac020e28145219769e03179a75d82c942d4931c9c735af393c4b270d09e7",
+    "detected_at": "2026-11-29",
+    "diff_summary": "Content hash changed from e3b0c442 to f288ac02"
+  }
+]
