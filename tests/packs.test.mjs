@@ -139,3 +139,66 @@ test("validates US FTC Safeguards Rule secret redaction (source: https://www.ftc
     result.violations.some((v) => v.includes("US-FTC-SAFEGUARDS-SECRET-REDACTION") && v.includes("redaction"))
   );
 });
+
+test("loads New Zealand regulatory compliance rules from packs/nz/rules.json", () => {
+  const rules = loadCountryPack("nz");
+  assert.equal(rules.length, 3);
+  const ids = rules.map((r) => r.id);
+  assert.ok(ids.includes("NZ-NCSC-NZISM-KDF"));
+  assert.ok(ids.includes("NZ-NCSC-NZISM-CHANNEL-ISOLATION"));
+  assert.ok(ids.includes("NZ-PRIVACYACT-IPP5-SAFEGUARDS"));
+});
+
+test("validates New Zealand NZISM KDF iteration requirement (source: https://www.ncsc.govt.nz/information-security-manual-nzism/)", () => {
+  const underFloorConfig = {
+    iterations: 100_000,
+    algorithm: "pbkdf2-sha256",
+    allowedChannels: ["vault:unlock", "vault:list"],
+    requireFrameZero: true,
+    redactSensitiveLogs: true
+  };
+  const result = evaluateVaultPolicy(underFloorConfig, "nz");
+  assert.equal(result.compliant, false);
+  assert.ok(
+    result.violations.some((v) => v.includes("NZ-NCSC-NZISM-KDF") && v.includes("600000"))
+  );
+
+  const compliantConfig = {
+    ...underFloorConfig,
+    iterations: 600_000
+  };
+  const passResult = evaluateVaultPolicy(compliantConfig, "nz");
+  assert.equal(passResult.compliant, true);
+  assert.equal(passResult.violations.length, 0);
+});
+
+test("validates New Zealand NZISM channel isolation rule (source: https://www.ncsc.govt.nz/information-security-manual-nzism/)", () => {
+  const disallowedChannelConfig = {
+    iterations: 600_000,
+    algorithm: "pbkdf2-sha256",
+    allowedChannels: ["vault:unlock", "vault:list", "vault:export"],
+    requireFrameZero: true,
+    redactSensitiveLogs: true
+  };
+  const result = evaluateVaultPolicy(disallowedChannelConfig, "nz");
+  assert.equal(result.compliant, false);
+  assert.ok(
+    result.violations.some((v) => v.includes("NZ-NCSC-NZISM-CHANNEL-ISOLATION") && v.includes("vault:export"))
+  );
+});
+
+test("validates New Zealand Privacy Act 2020 IPP 5 safeguards on secret redaction (source: https://www.privacy.org.nz/privacy-act-2020/privacy-principles/5/)", () => {
+  const unredactedLogConfig = {
+    iterations: 600_000,
+    algorithm: "pbkdf2-sha256",
+    allowedChannels: ["vault:unlock", "vault:list"],
+    requireFrameZero: true,
+    redactSensitiveLogs: false
+  };
+  const result = evaluateVaultPolicy(unredactedLogConfig, "nz");
+  assert.equal(result.compliant, false);
+  assert.ok(
+    result.violations.some((v) => v.includes("NZ-PRIVACYACT-IPP5-SAFEGUARDS") && v.includes("redaction"))
+  );
+});
+

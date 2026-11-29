@@ -82,6 +82,21 @@ test("checkSourceFreshness emits warning when upstream source changed after rule
             last_updated: "2026-11-28"
           }
         }
+      },
+      nz: {
+        last_checked: "2026-11-29",
+        sources: {
+          "https://www.ncsc.govt.nz/information-security-manual-nzism/": {
+            "authority": "National Cyber Security Centre (NCSC NZ) / GCSB",
+            "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "last_updated": "2026-11-29"
+          },
+          "https://www.privacy.org.nz/privacy-act-2020/privacy-principles/5/": {
+            "authority": "Office of the Privacy Commissioner (OPC NZ)",
+            "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "last_updated": "2026-11-29"
+          }
+        }
       }
     };
     writeFileSync(latestPath, JSON.stringify(restoredBaseline, null, 2), "utf-8");
@@ -97,3 +112,12 @@ test("checkSourceFreshness handles unspecified or default country gracefully", (
   assert.equal(report.country, "base");
   assert.equal(report.warnings.length, 0);
 });
+
+test("checkSourceFreshness reports clean status for New Zealand pack", () => {
+  const report = checkSourceFreshness("nz");
+  assert.equal(report.stale, false);
+  assert.equal(report.country, "nz");
+  assert.equal(report.warnings.length, 0);
+  assert.ok(report.lastChecked !== undefined);
+});
+

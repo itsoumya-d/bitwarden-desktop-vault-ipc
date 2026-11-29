@@ -5,7 +5,7 @@ export interface VaultRule {
     source_url: string;
     checked_on: string;
 }
-export type CountryCode = "base" | "ca" | "us";
+export type CountryCode = "base" | "ca" | "us" | "nz";
 export interface VaultPolicyConfig {
     iterations: number;
     algorithm: string;

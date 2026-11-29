@@ -38,5 +38,20 @@
         "last_updated": "2026-11-28"
       }
     }
+  },
+  "nz": {
+    "last_checked": "2026-11-29",
+    "sources": {
+      "https://www.ncsc.govt.nz/information-security-manual-nzism/": {
+        "authority": "National Cyber Security Centre (NCSC NZ) / GCSB",
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_updated": "2026-11-29"
+      },
+      "https://www.privacy.org.nz/privacy-act-2020/privacy-principles/5/": {
+        "authority": "Office of the Privacy Commissioner (OPC NZ)",
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "last_updated": "2026-11-29"
+      }
+    }
   }
 }

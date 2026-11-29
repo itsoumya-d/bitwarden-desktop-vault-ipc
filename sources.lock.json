@@ -32,5 +32,17 @@
       "authority": "Federal Trade Commission (FTC)",
       "retrieved_at": "2026-11-28"
     }
+  ],
+  "nz": [
+    {
+      "source_url": "https://www.ncsc.govt.nz/information-security-manual-nzism/",
+      "authority": "National Cyber Security Centre (NCSC NZ) / GCSB",
+      "retrieved_at": "2026-11-29"
+    },
+    {
+      "source_url": "https://www.privacy.org.nz/privacy-act-2020/privacy-principles/5/",
+      "authority": "Office of the Privacy Commissioner (OPC NZ)",
+      "retrieved_at": "2026-11-29"
+    }
   ]
 }
