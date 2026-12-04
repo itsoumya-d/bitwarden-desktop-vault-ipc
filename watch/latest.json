@@ -1,6 +1,6 @@
 {
   "ca": {
-    "last_checked": "2026-12-03",
+    "last_checked": "2026-12-04",
     "sources": {
       "https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-and-protected-b-information-itsp40111": {
         "authority": "Canadian Centre for Cyber Security (CCCS)",
@@ -20,7 +20,7 @@
     }
   },
   "us": {
-    "last_checked": "2026-12-03",
+    "last_checked": "2026-12-04",
     "sources": {
       "https://csrc.nist.gov/publications/detail/sp/800-63b/final": {
         "authority": "National Institute of Standards and Technology (NIST)",
@@ -29,8 +29,8 @@
       },
       "https://www.cisa.gov/cross-sector-cybersecurity-performance-goals": {
         "authority": "Cybersecurity and Infrastructure Security Agency (CISA)",
-        "hash": "3d56913855bc824acf155014611b331d6766eac5fb4feb1a2a361c3d85d0ff62",
-        "last_updated": "2026-12-02"
+        "hash": "86809970b9b5aef3f6171c8cd481a1aa8876a8196ca1fe768d1cba3060e82f37",
+        "last_updated": "2026-12-04"
       },
       "https://www.ftc.gov/business-guidance/privacy-security/safeguards-rule": {
         "authority": "Federal Trade Commission (FTC)",
@@ -40,7 +40,7 @@
     }
   },
   "nz": {
-    "last_checked": "2026-12-03",
+    "last_checked": "2026-12-04",
     "sources": {
       "https://www.ncsc.govt.nz/information-security-manual-nzism/": {
         "authority": "National Cyber Security Centre (NCSC NZ) / GCSB",
