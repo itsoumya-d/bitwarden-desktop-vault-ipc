@@ -1,6 +1,6 @@
 {
   "ca": {
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "sources": {
       "https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-and-protected-b-information-itsp40111": {
         "authority": "Canadian Centre for Cyber Security (CCCS)",
@@ -20,7 +20,7 @@
     }
   },
   "us": {
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "sources": {
       "https://csrc.nist.gov/publications/detail/sp/800-63b/final": {
         "authority": "National Institute of Standards and Technology (NIST)",
@@ -40,7 +40,7 @@
     }
   },
   "nz": {
-    "last_checked": "2026-12-06",
+    "last_checked": "2026-12-07",
     "sources": {
       "https://www.ncsc.govt.nz/information-security-manual-nzism/": {
         "authority": "National Cyber Security Centre (NCSC NZ) / GCSB",
@@ -49,8 +49,8 @@
       },
       "https://www.privacy.org.nz/privacy-act-2020/privacy-principles/5/": {
         "authority": "Office of the Privacy Commissioner (OPC NZ)",
-        "hash": "18c35dbc3add45d97acd2f3cce8ea56d89b85464a2b37df19033de00eb35b4dc",
-        "last_updated": "2026-11-29"
+        "hash": "c80ddfc508a39ad358aac5c4e4a350cc57f3690cf5f66e0e1c202f1f7fdf6549",
+        "last_updated": "2026-12-07"
       }
     }
   }
