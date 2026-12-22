@@ -92,3 +92,8 @@ if (verifyResult.valid) {
 - Hardware token FIDO2/WebAuthn attestation boundaries across isolated hypervisor environments.
 
 Not legal or tax advice - check the official source.
+
+## Cross-Repo Vault IPC Compliance Gate (`govpass`)
+
+The public `evaluateVaultPolicy`, `DesktopIpcBroker`, and `redactForLog` exports integrate with [`govpass`](https://github.com/itsoumya-d/govpass) via `integrations/bitwarden-desktop-vault-ipc/adapter.ts`, gating desktop vault IPC sessions on regional policy, frame/origin/replay checks, and log redaction.
+Run end to end from `govpass`: `VAULT_IPC_REPO_PATH=../bitwarden-desktop-vault-ipc node integrations/bitwarden-desktop-vault-ipc/example.mjs` (`6 / 6` decisions matched, `2` approved / `4` blocked).
